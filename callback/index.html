@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla OAuth Callback</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; }
+    #code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; background: #f4f4f5; border: 1px solid #d4d4d8; border-radius: 8px; padding: 0.75rem 1rem; }
+    button { margin-top: 0.75rem; padding: 0.5rem 0.9rem; font-size: 1rem; cursor: pointer; }
+    .note { color: #3f3f46; }
+  </style>
+</head>
+<body>
+  <h1>Tesla OAuth Callback</h1>
+  <p id="note" class="note"></p>p>
+  <div id="code" hidden></div>div>
+  <button id="copy" type="button" hidden>Copy code</button>button>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code");
+      var state = params.get("state");
+      var note = document.getElementById("note");
+      var box = document.getElementById("code");
+      var btn = document.getElementById("copy");
+      if (!code) {
+        note.textContent = "No authorization code is in this page's address. Finish signing in with Tesla, and the code will show up here.";
+        return;
+      }
+      note.textContent = state ? "Authorization code received. State: " + state : "Authorization code received.";
+      box.hidden = false;
+      box.textContent = code;
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(code).then(function () {
+          btn.textContent = "Copied";
+        }).catch(function () {
+          btn.textContent = "Copy failed";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>html>
+</script></h1></body></style></title></head>
+
